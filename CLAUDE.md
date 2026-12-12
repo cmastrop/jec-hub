@@ -219,9 +219,10 @@ SUPABASE_ACCESS_TOKEN          # Token Management API (solo local, para ejecutar
 - **Region**: Oceania (Sydney) — `ap-southeast-2`
 - **Plan**: Free — **se pausa tras ~7 dias sin actividad de DB**, ver "Mantenimiento de la Base de Datos"
 - **URL**: `https://avowxrzsqgetktqrefxa.supabase.co`
-- **Org ID**: `pvghwrrsdnhddftddhdh`
+- **Org**: `JEC_HUB` (`zuqrwqwvkjfuahfamhnp`) — Owner: `crazy.monkeymagik@gmail.com`; `christian.mastro@gmail.com` (cmastrop) es **Developer** (desde 2026-12-12, para que jec-hub no cuente en el limite de 2 proyectos Free de cmastrop)
+- **Otra org de cmastrop**: `Mastro Group` (`pvghwrrsdnhddftddhdh`) con heavensglow-v2 y kleanzyhub
 - **Nota**: Proyecto anterior (`dlpopmazvupiukpxurmf`) fue eliminado. Recreado el 2026-03-26.
-- **Otros proyectos en la cuenta** (no confundir al restaurar): `heavensglow-v2` (`hkukiapttwkqrhylogig`), `kleanzyhub` (`unsstzacudyeildnixrr`)
+- **Otros proyectos de cmastrop** (no confundir al restaurar): `heavensglow-v2` (`hkukiapttwkqrhylogig`), `kleanzyhub` (`unsstzacudyeildnixrr`)
 - **Auth Site URL**: `https://hub.jesuseselcamino.com.au` (configurado via Management API)
 - **Auth Redirect URIs**: `hub.jesuseselcamino.com.au/**`, `jec-hub.vercel.app/**`, `localhost:3000/**`
 
@@ -564,19 +565,19 @@ Permisos:
 - Diseno split-screen con imagen de adoracion
 - Responsive (stacked en mobile, side-by-side en desktop)
 
-## Estado de la Sesion (2026-10-22) — Para Retomar
+## Estado de la Sesion (2026-12-12) — Para Retomar
 
-- **Todo pusheado y deployado**: master sincronizado con GitHub y en produccion (ultimo commit de codigo: favicon `08ccceb`)
-- **DB activa otra vez**: estaba pausada de nuevo. Para restaurarla hubo que **pausar `kleanzyhub`** (limite de 2 proyectos Free activos por cuenta). Ahora hay **cron keepalive diario** (`/api/cron/keepalive`, ver "Mantenimiento de la Base de Datos"). **Verificar en la proxima sesion que el cron haya corrido** (Vercel → Logs / Cron Jobs) y que la DB siga `ACTIVE_HEALTHY`
-- **Hecho el 2026-10-22** (pedido de Michelle/Raquel):
-  - Columna `church_events.registration_url` (migracion `20261022000000_event_registration_url.sql`, aplicada) + campo en el form admin + boton "Inscribirse" y banner "Inscripciones Abiertas" en `/iglesia/eventos`
-  - Eventos cargados (`scripts/seed-oct-2026-events.sql`): Anniversary Picnic (sab 24/10 1pm, Kings Park) y Anniversary Celebration (dom 25/10 3pm). Al "Campamento 2027" (5-7/02/2027, ya existia) se le agrego el link `https://forms.gle/ifRKhL3WHLED6jKN9` (inscripcion cierra 11/01/2027)
-  - Favicon: version simplificada del logo (anillo azul + cruz dorada) en `src/app/favicon.ico`, `icon.png`, `apple-icon.png`
-- **Pendiente con contenido**: el campamento no tiene ubicacion cargada (preguntar a Michelle/Raquel). Despues del 25/10 se pueden despublicar los eventos del aniversario si se quiere; despues del 11/01/2027 sacar el `registration_url` del campamento para que desaparezca el banner
+- **Todo pusheado y deployado** (ultimo commit de codigo: eventos bilingues `b99c5ad`)
+- **Los 3 proyectos Supabase activos a la vez**: se resolvio el limite de 2 proyectos Free pasando la org JEC_HUB a owner `crazy.monkeymagik` (ver "Mantenimiento de la Base de Datos"). Ya no hay que pausar kleanzyhub para tener jec-hub arriba
+- **Hecho el 2026-12-12**:
+  - Eventos dic 2026 / ene 2027 (`scripts/seed-dec-2026-events.sql`): Una Iglesia, Dos Voces (dom 13/12 y dom 10/01, ingles 2-3:20 + espanol 3:30-5), Fiesta de Navidad Comunitaria con Yokine Baptist (sab 19/12 4-7pm, 50 Frape Ave Yokine), Culto de Navidad (dom 20/12 3pm), Culto de Fin de Año (jue 31/12 9pm)
+  - **Eventos bilingues**: columnas `church_events.title_en` / `description_en` (migracion `20261212000000_event_english_fields.sql`, aplicada). `title`/`description` = espanol; la pagina publica usa `*_en` cuando el toggle esta en EN (fallback a espanol). Form admin con campos en ingles. Todos los eventos existentes traducidos (`scripts/seed-event-translations.sql`)
+  - **Regla: todo contenido de la web se carga en ingles Y espanol**
+- **Pendiente con contenido**: confirmar que el Culto de Navidad es el **domingo** 20/12 (el pedido decia "Saturday 20"). El campamento no tiene ubicacion cargada. Despues del 11/01/2027 sacar el `registration_url` del campamento para que desaparezca el banner
 - **OJO**: el CLI de Supabase local sigue linkeado a heavensglow-v2 (`supabase/.temp/project-ref` = `hkukiapttwkqrhylogig`), NO usar `supabase db push` sin re-linkear a `avowxrzsqgetktqrefxa`
 - **Truco PowerShell 5.1 + Management API**: leer SQL con `[System.IO.File]::ReadAllText(path, UTF8)`, castear `[string]$sql.ToString()` antes de ConvertTo-Json, y enviar bytes UTF-8 con `-ContentType "application/json; charset=utf-8"`. Los acentos se ven mal en la consola de PowerShell aunque esten bien guardados — verificar con `length()`/`octet_length()`, no a ojo
 - **Branch `backup-pre-rewrite` (`a0ad386`)**: historial viejo con un PAT de Supabase y un service_role JWT del proyecto eliminado. **NO pushearlo**; borrar con `git branch -D backup-pre-rewrite` cuando ya no haga falta
-- **Proximos pasos**: 1) asignar roles reales (hoy solo existe 1 perfil `admin`, `ministry_members` esta vacio), 2) Fase 3c (sermones/podcasts), 3) reemplazar 7 imagenes repetidas (auditoria hecha: worship.jpg x3, preaching.jpg x5, 5 fotos ministerio duplicadas homepage-preview vs hero; huerfanas reutilizables: speaker.jpg, worship-hands.jpg, sermon-1/2/4/5/6.jpg), 4) decidir si reactivar kleanzyhub (requiere pausar otro proyecto o pasar a Pro)
+- **Proximos pasos**: 1) asignar roles reales (hoy solo existe 1 perfil `admin`, `ministry_members` esta vacio), 2) Fase 3c (sermones/podcasts), 3) reemplazar 7 imagenes repetidas (auditoria hecha: worship.jpg x3, preaching.jpg x5, 5 fotos ministerio duplicadas homepage-preview vs hero; huerfanas reutilizables: speaker.jpg, worship-hands.jpg, sermon-1/2/4/5/6.jpg)
 
 ## Mantenimiento de la Base de Datos
 
@@ -605,7 +606,8 @@ No se pierden datos: la pausa no borra nada.
 
 **Cron implementado (2026-10-22)**: `vercel.json` corre `/api/cron/keepalive` todos los dias a las 20:00 UTC; la ruta hace un `count` real sobre `songs` y exige `Authorization: Bearer $CRON_SECRET` (Vercel lo manda solo; `CRON_SECRET` cargado en Production). Si la DB se vuelve a pausar, revisar los logs del cron en Vercel.
 
-**Limite de 2 proyectos Free activos por cuenta**: para restaurar jec-hub el 2026-10-22 hubo que **pausar `kleanzyhub`** (heavensglow-v2 sigue activo). Restaurar via API funciona: `POST /v1/projects/{ref}/restore` (y `/pause`) — devuelve 403 si se supera el limite.
+**Limite de 2 proyectos Free activos por persona** (cuenta en las orgs donde es owner/admin). Resuelto el 2026-12-12: en la org `JEC_HUB` el Owner es `crazy.monkeymagik@gmail.com` y cmastrop quedo como **Developer**, asi jec-hub cuenta en el limite de crazy.monkeymagik y cmastrop puede tener heavensglow-v2 + kleanzyhub activos. **No volver a hacer Owner/Admin a cmastrop en JEC_HUB** o vuelve el conflicto.
+- Con rol Developer, el `SUPABASE_ACCESS_TOKEN` de cmastrop **si** corre SQL via Management API, pero `POST /v1/projects/{ref}/restore` y `/pause` devuelven **403 de privilegios**. Para restaurar jec-hub: dashboard logueado como crazy.monkeymagik (boton "Restore project") o un token de esa cuenta.
 
 ### Chequeo rapido de estado
 ```powershell
