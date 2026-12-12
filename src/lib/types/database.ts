@@ -85,8 +85,10 @@ export type EventStatus = "draft" | "approved" | "published";
 
 export interface ChurchEvent {
   id: string;
-  title: string;
+  title: string; // version en espanol
+  title_en: string | null; // version en ingles (null = usar title)
   description: string | null;
+  description_en: string | null;
   event_date: string;
   end_date: string | null; // fecha de fin para eventos multi-día (null = un solo día)
   start_time: string | null;

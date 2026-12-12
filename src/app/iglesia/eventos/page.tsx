@@ -68,6 +68,11 @@ export default function EventosPage() {
       .catch(() => setOpenRegistrations([]));
   }, []);
 
+  // title/description estan en espanol; en ingles usamos *_en si existe.
+  const evTitle = (ev: ChurchEvent) => (lang === "en" && ev.title_en) || ev.title;
+  const evDesc = (ev: ChurchEvent) =>
+    (lang === "en" && ev.description_en) || ev.description;
+
   const formatRange = (ev: ChurchEvent) => {
     const start = new Date(ev.event_date + "T12:00:00");
     const startStr = `${start.getDate()} ${l.eventsMonths[start.getMonth()]}`;
@@ -99,9 +104,9 @@ export default function EventosPage() {
     const end = `${endExclusive.getFullYear()}${String(endExclusive.getMonth() + 1).padStart(2, "0")}${String(endExclusive.getDate()).padStart(2, "0")}`;
     const params = new URLSearchParams({
       action: "TEMPLATE",
-      text: ev.title,
+      text: evTitle(ev),
       dates: `${start}/${end}`,
-      details: ev.description || "",
+      details: evDesc(ev) || "",
       location: ev.location || "73 Nollamara Ave, Nollamara WA 6061",
     });
     return `https://calendar.google.com/calendar/render?${params}`;
@@ -166,14 +171,14 @@ export default function EventosPage() {
                       {l.eventsRegistrationOpen}
                     </p>
                     <h3 className="text-xl sm:text-2xl" style={serif}>
-                      {ev.title}
+                      {evTitle(ev)}
                     </h3>
                     <p className="flex items-center gap-1.5 text-sm text-white/80 mt-2">
                       <Calendar className="w-4 h-4 text-[#C9A86C]" />
                       {formatRange(ev)}
                     </p>
-                    {ev.description && (
-                      <p className="text-sm text-white/70 mt-2">{ev.description}</p>
+                    {evDesc(ev) && (
+                      <p className="text-sm text-white/70 mt-2">{evDesc(ev)}</p>
                     )}
                   </div>
                   <a
@@ -268,9 +273,9 @@ export default function EventosPage() {
                                     backgroundColor:
                                       eventTypeColors[ev.event_type] || "#C9A86C",
                                   }}
-                                  title={`${ev.title}${ev.start_time ? ` · ${ev.start_time}` : ""}`}
+                                  title={`${evTitle(ev)}${ev.start_time ? ` · ${ev.start_time}` : ""}`}
                                 >
-                                  {ev.title}
+                                  {evTitle(ev)}
                                 </a>
                               ))}
                             </div>
@@ -312,7 +317,7 @@ export default function EventosPage() {
                             className="text-base sm:text-lg text-[#4A3F35] font-medium"
                             style={serif}
                           >
-                            {ev.title}
+                            {evTitle(ev)}
                           </h4>
                           <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-sm text-[#6B5D4D]">
                             {ev.end_date && ev.end_date !== ev.event_date && (
@@ -338,9 +343,9 @@ export default function EventosPage() {
                               </span>
                             )}
                           </div>
-                          {ev.description && (
+                          {evDesc(ev) && (
                             <p className="text-sm text-[#6B5D4D]/80 mt-2 line-clamp-2">
-                              {ev.description}
+                              {evDesc(ev)}
                             </p>
                           )}
                           {ev.registration_url && (

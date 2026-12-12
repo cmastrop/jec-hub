@@ -43,7 +43,9 @@ const statusConfig: Record<EventStatus, { label: string; color: string }> = {
 
 const defaultForm = {
   title: "",
+  title_en: "",
   description: "",
+  description_en: "",
   event_date: "",
   end_date: "",
   start_time: "",
@@ -118,6 +120,8 @@ export default function EventosPage() {
     const body = {
       ...form,
       end_date: form.end_date || null,
+      title_en: form.title_en.trim() || null,
+      description_en: form.description_en.trim() || null,
       registration_url: form.registration_url.trim() || null,
       recurring_day: form.recurring ? form.recurring_day : null,
     };
@@ -192,7 +196,9 @@ export default function EventosPage() {
   function startEdit(ev: ChurchEvent) {
     setForm({
       title: ev.title,
+      title_en: ev.title_en || "",
       description: ev.description || "",
+      description_en: ev.description_en || "",
       event_date: ev.event_date,
       end_date: ev.end_date || "",
       start_time: ev.start_time || "",
@@ -278,7 +284,7 @@ export default function EventosPage() {
           <div className="grid sm:grid-cols-2 gap-4">
             <div className="sm:col-span-2">
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Titulo *
+                Titulo (espanol) *
               </label>
               <input
                 type="text"
@@ -292,7 +298,7 @@ export default function EventosPage() {
 
             <div className="sm:col-span-2">
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Descripcion
+                Descripcion (espanol)
               </label>
               <textarea
                 value={form.description}
@@ -300,6 +306,32 @@ export default function EventosPage() {
                 rows={2}
                 className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none resize-none"
                 placeholder="Detalles del evento..."
+              />
+            </div>
+
+            <div className="sm:col-span-2">
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Titulo (ingles)
+              </label>
+              <input
+                type="text"
+                value={form.title_en}
+                onChange={(e) => setForm({ ...form, title_en: e.target.value })}
+                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none"
+                placeholder="Ej: Sunday Service (si queda vacio se muestra el titulo en espanol)"
+              />
+            </div>
+
+            <div className="sm:col-span-2">
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Descripcion (ingles)
+              </label>
+              <textarea
+                value={form.description_en}
+                onChange={(e) => setForm({ ...form, description_en: e.target.value })}
+                rows={2}
+                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none resize-none"
+                placeholder="Event details in English..."
               />
             </div>
 

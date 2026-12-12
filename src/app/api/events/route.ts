@@ -74,7 +74,7 @@ export async function POST(request: NextRequest) {
   }
 
   const body = await request.json();
-  const { title, description, event_date, end_date, start_time, end_time, location, registration_url, event_type, status, recurring, recurring_day } = body;
+  const { title, title_en, description, description_en, event_date, end_date, start_time, end_time, location, registration_url, event_type, status, recurring, recurring_day } = body;
 
   if (!title || !event_date) {
     return NextResponse.json({ error: "Título y fecha son requeridos" }, { status: 400 });
@@ -84,7 +84,9 @@ export async function POST(request: NextRequest) {
     .from("church_events")
     .insert({
       title,
+      title_en: title_en || null,
       description: description || null,
+      description_en: description_en || null,
       event_date,
       end_date: end_date || null,
       start_time: start_time || null,
