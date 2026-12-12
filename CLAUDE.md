@@ -568,7 +568,7 @@ Permisos:
 ## Estado de la Sesion (2026-12-12) — Para Retomar
 
 - **Todo pusheado y deployado** (ultimo commit de codigo: eventos bilingues `b99c5ad`)
-- **Los 3 proyectos Supabase activos a la vez**: se resolvio el limite de 2 proyectos Free pasando la org JEC_HUB a owner `crazy.monkeymagik` (ver "Mantenimiento de la Base de Datos"). Ya no hay que pausar kleanzyhub para tener jec-hub arriba
+- **Los 3 proyectos Supabase activos a la vez** (verificado 2026-12-13: jec-hub, kleanzyhub y heavensglow-v2 en `ACTIVE_HEALTHY`): se resolvio el limite de 2 proyectos Free pasando la org JEC_HUB a owner `crazy.monkeymagik` (ver "Mantenimiento de la Base de Datos"). Ya no hay que pausar kleanzyhub para tener jec-hub arriba
 - **Hecho el 2026-12-12**:
   - Eventos dic 2026 / ene 2027 (`scripts/seed-dec-2026-events.sql`): Una Iglesia, Dos Voces (dom 13/12 y dom 10/01, ingles 2-3:20 + espanol 3:30-5), Fiesta de Navidad Comunitaria con Yokine Baptist (sab 19/12 4-7pm, 50 Frape Ave Yokine), Culto de Navidad (dom 20/12 3pm), Culto de Fin de Año (jue 31/12 9pm)
   - **Eventos bilingues**: columnas `church_events.title_en` / `description_en` (migracion `20261212000000_event_english_fields.sql`, aplicada). `title`/`description` = espanol; la pagina publica usa `*_en` cuando el toggle esta en EN (fallback a espanol). Form admin con campos en ingles. Todos los eventos existentes traducidos (`scripts/seed-event-translations.sql`)
@@ -582,7 +582,7 @@ Permisos:
 ## Mantenimiento de la Base de Datos
 
 ### Por que se pausa
-El plan **Free de Supabase pausa el proyecto tras ~7 dias sin actividad de base de datos**. Ya paso dos veces: `INACTIVE` entre el 2026-06-11 y el 2026-07-29, y otra vez hasta el 2026-10-22. Sintomas:
+El plan **Free de Supabase pausa el proyecto tras ~7 dias sin actividad de base de datos**. Ya paso tres veces: `INACTIVE` entre el 2026-06-11 y el 2026-07-29, otra vez hasta el 2026-10-22, y otra vez encontrada el 2026-12-12 (no se pudo confirmar si fue el cron o una pausa manual: los logs de Vercel Hobby no guardan tanto historial). Sintomas:
 - La Management API devuelve **544** en cualquier query
 - El hub (login, canciones, programas, eventos, CMS) queda caido
 - **La pagina de iglesia sigue devolviendo 200** porque es casi toda estatica — por eso la caida pasa desapercibida
